@@ -9,8 +9,8 @@ export const startApp = async () => {
   const db = await initDB();
 
   if (process.env.NODE_ENV !== "test") {
-    db.urls?.find().$.subscribe((docs: any) => {
-      console.log("Live data:", docs.map((d: any) => d.toJSON()));
+    db.urls.find().$.subscribe((docs) => {
+      console.log("Live data:", docs.map((d) => d.toJSON()));
     });
   }
 
