@@ -1,7 +1,11 @@
-import app from "./app";
+import { startApp } from "./app.js";
 
-const PORT=5000;
+const PORT = 5000;
 
-app.listen(PORT,()=>{
-    console.log(`server running on port ${PORT}`);
+startApp().then((app) => {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+  });
+}).catch((err) => {
+  console.error("❌ Failed to start server:", err);
 });
